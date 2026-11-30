@@ -101,6 +101,30 @@ body {
     color: var(--accent);
 }
 
+.container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px
+}
+
+.next, .previous{
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--button);
+    color: var(--text);
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.next:hover, .previous:hover {
+    background: var(--button-hover);
+    color: var(--accent);
+}
+
 @media (max-width: 600px) {
     .images {
         grid-template-columns: 1fr;
@@ -112,5 +136,12 @@ body {
 
     .displayer img {
         max-width: 100%;
+    }
+
+    .container{
+        display: block;
+        justify-content: center;
+        align-items: center;
+        gap: 10px
     }
 }

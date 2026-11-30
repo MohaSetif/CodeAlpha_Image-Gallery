@@ -13,7 +13,11 @@
 
         <div class="displayer" id="displayer">
             <button class="close" onclick="closeDisplayer()">✕</button>
-            <img id="display-image" src="" alt="Selected Image">
+            <div class="container">
+                <button class="previous" onclick="nextImage()">←</button>
+                <img id="display-image" src="" alt="Selected Image">
+                <button class="next" onclick="previousImage()">→</button>
+            </div>
         </div>
 
         <div class="images">
