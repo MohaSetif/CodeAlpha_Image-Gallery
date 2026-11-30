@@ -27,14 +27,32 @@ function closeDisplayer() {
     displayImage.src = "";
 }
 
-function nextImage() {
-    currentIndex = (currentIndex + 1) % images.length;
+function changeImage(direction) {
+    if (direction === "next") {
+        currentIndex = (currentIndex + 1) % images.length;
+    } else {
+        currentIndex = (currentIndex - 1 + images.length) % images.length;
+    }
+
+    displayImage.classList.remove("slide-next", "slide-previous");
+
+    // Restart animation
+    void displayImage.offsetWidth;
+
     displayImage.src = images[currentIndex];
+    displayImage.alt = `Image ${currentIndex + 1}`;
+
+    displayImage.classList.add(
+        direction === "next" ? "slide-next" : "slide-previous"
+    );
+}
+
+function nextImage() {
+    changeImage("next");
 }
 
 function previousImage() {
-    currentIndex = (currentIndex - 1 + images.length) % images.length;
-    displayImage.src = images[currentIndex];
+    changeImage("previous");
 }
 
 displayer.addEventListener("click", function (event) {

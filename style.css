@@ -128,6 +128,44 @@ body {
     color: var(--accent);
 }
 
+/* Smooth image transition */
+
+.displayer img {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.displayer img.slide-next {
+    animation: slideNext 0.3s ease;
+}
+
+.displayer img.slide-previous {
+    animation: slidePrevious 0.3s ease;
+}
+
+@keyframes slideNext {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slidePrevious {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
 @media (max-width: 600px) {
     .images {
         grid-template-columns: 1fr;
@@ -137,14 +175,35 @@ body {
         padding: 15px;
     }
 
-    .displayer img {
-        max-width: 100%;
+    .container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "image image"
+            "previous next";
+        gap: 15px;
+        align-items: center;
+        justify-items: center;
+        width: 100%;
+        max-width: 500px;
     }
 
-    .container{
-        display: block;
-        justify-content: center;
-        align-items: center;
-        gap: 10px
+    .container img {
+        grid-area: image;
+    }
+
+    .previous {
+        grid-area: previous;
+        justify-self: end;
+    }
+
+    .next {
+        grid-area: next;
+        justify-self: start;
+    }
+
+    .next, .previous {
+        width: 50px;
+        height: 50px;
     }
 }
