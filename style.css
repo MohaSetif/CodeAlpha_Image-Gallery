@@ -166,6 +166,50 @@ body {
     }
 }
 
+/* Filters */
+
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--button);
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.filter-btn:hover {
+    background: var(--button-hover);
+    color: var(--accent);
+}
+
+.filter-btn.active {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+    font-weight: bold;
+}
+
+/* Filter animation */
+
+.gallery-image {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.gallery-image.hidden {
+    display: none;
+}
+
+
 @media (max-width: 600px) {
     .images {
         grid-template-columns: 1fr;
@@ -205,5 +249,13 @@ body {
     .next, .previous {
         width: 50px;
         height: 50px;
+    }
+
+    .filters {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        padding: 9px 16px;
     }
 }
